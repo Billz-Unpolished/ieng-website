@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainability — ieng Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1A4FBF;
+    --blue-dark: #0f3080;
+    --orange: #F5A623;
+    --orange-dark: #d4891a;
+    --black: #0A0A0A;
+    --white: #ffffff;
+    --grey-light: #F5F5F2;
+    --grey-text: #4a4a42;
+    --border: #E2E2DA;
+    --green: #2a6b3c;
+    --green-light: #e8f3ec;
+    --easing: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Funnel Sans', Arial, sans-serif; background: #ffffff; color: var(--black); overflow-x: hidden; font-weight: 300; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
+    background: rgba(10,10,10,0.93); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 20px; color: #ffffff; letter-spacing: -0.3px; text-decoration: none; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-family: 'Funnel Sans', Arial, sans-serif; font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; text-transform: uppercase; }
+  .nav-links a:hover { color: #ffffff; }
+  .nav-links a.active { color: var(--orange); }
+  .nav-cta { background: var(--orange) !important; color: var(--black) !important; padding: 10px 20px; font-size: 13px !important; font-weight: 500 !important; border-radius: 3px; }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; flex-direction: column; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1920&q=85&fit=crop') center 50% / cover no-repeat;
+    transform: scale(1.04); transition: transform 8s ease; z-index: 0;
+  }
+  .hero:hover .hero-img { transform: scale(1.0); }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 35%, rgba(10,10,10,0.15) 70%, transparent 100%),
+      linear-gradient(to right, rgba(10,10,10,0.65) 0%, rgba(10,10,10,0.1) 55%, transparent 100%);
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(42,107,60,0.22) 0%, transparent 55%);
+  }
+  .hero-flag { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--orange); z-index: 2; }
+  .hero-content { position: relative; z-index: 3; padding: 200px 56px 0; max-width: 900px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px;
+    font-size: 12px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange);
+    animation: fadeUp 0.8s var(--easing) 0.2s both;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--orange); }
+  .hero h1 {
+    font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.95; color: #ffffff; letter-spacing: -3px; margin-bottom: 28px;
+    animation: fadeUp 0.8s var(--easing) 0.35s both;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.68); line-height: 1.65;
+    max-width: 580px; margin-bottom: 52px; animation: fadeUp 0.8s var(--easing) 0.5s both;
+  }
+  .hero-kpis { display: flex; gap: 2px; animation: fadeUp 0.8s var(--easing) 0.65s both; }
+  .kpi-tile {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px); padding: 20px 32px; flex: 1; max-width: 220px;
+  }
+  .kpi-tile:first-child { border-radius: 4px 0 0 4px; }
+  .kpi-tile:last-child { border-radius: 0 4px 4px 0; }
+  .kpi-number { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 30px; color: var(--orange); letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+  .kpi-label { font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.42); letter-spacing: 0.5px; text-transform: uppercase; }
+  .scroll-hint {
+    position: absolute; bottom: 32px; right: 56px;
+    display: flex; align-items: center; gap: 10px; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.28); writing-mode: vertical-rl;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(245,166,35,0.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* SHARED */
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s var(--easing), transform 0.8s var(--easing); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; } .reveal-delay-4 { transition-delay: 0.4s; }
+
+  section { padding: 120px 56px; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; font-size: 11px;
+    font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 20px;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--orange); }
+  .section-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 56px); line-height: 1.0; letter-spacing: -2px; color: var(--black); margin-bottom: 20px; }
+  .section-title.white { color: #ffffff; }
+  .section-body { font-size: 17px; font-weight: 300; line-height: 1.72; color: var(--grey-text); }
+
+  /* IMPACT BY NUMBERS — white */
+  .impact { background: #ffffff; }
+  .impact-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 72px; }
+  .impact-intro { font-size: 17px; font-weight: 300; color: var(--grey-text); line-height: 1.72; }
+  .impact-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .pillar {
+    padding: 48px 40px; position: relative; overflow: hidden;
+  }
+  .pillar-env { background: var(--green-light); }
+  .pillar-people { background: #e8eef9; }
+  .pillar-gov { background: #fef4e4; }
+  .pillar-icon { width: 36px; height: 36px; margin-bottom: 20px; display: block; color: inherit; }
+  .pillar-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.5px; margin-bottom: 28px; }
+  .pillar-env .pillar-title { color: var(--green); }
+  .pillar-people .pillar-title { color: var(--blue); }
+  .pillar-gov .pillar-title { color: var(--orange-dark); }
+  .pillar-stats { display: flex; flex-direction: column; gap: 16px; }
+  .p-stat { display: flex; align-items: baseline; gap: 12px; }
+  .p-stat-num { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -1.5px; line-height: 1; flex-shrink: 0; }
+  .pillar-env .p-stat-num { color: var(--green); }
+  .pillar-people .p-stat-num { color: var(--blue); }
+  .pillar-gov .p-stat-num { color: var(--orange-dark); }
+  .p-stat-label { font-size: 13px; font-weight: 300; color: var(--grey-text); line-height: 1.45; }
+
+  /* ENVIRONMENT — black */
+  .environment { background: var(--black); position: relative; overflow: hidden; }
+  .environment::before {
+    content: ''; position: absolute; top: -200px; left: -200px; width: 700px; height: 700px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(42,107,60,0.2) 0%, transparent 70%); pointer-events: none;
+  }
+  .environment::after {
+    content: ''; position: absolute; bottom: -150px; right: -100px; width: 500px; height: 500px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%); pointer-events: none;
+  }
+  .env-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+  .env-label { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 20px; }
+  .env-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--orange); }
+  .env-inner h2 { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 52px); color: #ffffff; letter-spacing: -2px; line-height: 1.0; margin-bottom: 20px; }
+  .env-body { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.62); line-height: 1.72; margin-bottom: 40px; }
+  .env-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .env-metric { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 28px 24px; transition: background 0.3s, border-color 0.3s; }
+  .env-metric:hover { background: rgba(42,107,60,0.12); border-color: rgba(42,107,60,0.3); }
+  .env-metric:first-child { border-radius: 4px 0 0 0; } .env-metric:nth-child(2) { border-radius: 0 4px 0 0; }
+  .env-metric:nth-child(3) { border-radius: 0 0 0 4px; } .env-metric:last-child { border-radius: 0 0 4px 0; }
+  .env-metric-num { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 36px; color: #4caf78; letter-spacing: -2px; line-height: 1; margin-bottom: 6px; }
+  .env-metric-label { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .env-right { display: flex; flex-direction: column; gap: 2px; }
+  .env-feature {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 28px; display: flex; align-items: flex-start; gap: 16px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .env-feature:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); }
+  .env-feature:first-child { border-radius: 4px 4px 0 0; }
+  .env-feature:last-child { border-radius: 0 0 4px 4px; }
+  .env-feature-dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf78; flex-shrink: 0; margin-top: 5px; }
+  .env-feature-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 600; font-size: 14px; color: #ffffff; margin-bottom: 4px; }
+  .env-feature-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.48); line-height: 1.55; }
+
+  /* NET ZERO — green dark */
+  .netzero { background: #0d2b17; position: relative; overflow: hidden; }
+  .netzero::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,107,60,0.25) 0%, transparent 65%); pointer-events: none;
+  }
+  .netzero::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.02) 39px, rgba(255,255,255,0.02) 40px);
+    pointer-events: none;
+  }
+  .netzero-inner { position: relative; z-index: 2; }
+  .netzero-header { text-align: center; margin-bottom: 72px; }
+  .netzero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: #4caf78; margin-bottom: 20px; }
+  .netzero-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: #4caf78; }
+  .netzero-header h2 { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 56px); color: #ffffff; letter-spacing: -2px; line-height: 1.0; margin-bottom: 20px; }
+  .netzero-header p { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto; line-height: 1.72; }
+  .targets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-bottom: 48px; }
+  .target-card {
+    padding: 48px 44px; position: relative; overflow: hidden;
+  }
+  .target-near { background: rgba(42,107,60,0.25); border: 1px solid rgba(42,107,60,0.35); border-radius: 4px 0 0 0; }
+  .target-long { background: rgba(42,107,60,0.12); border: 1px solid rgba(42,107,60,0.2); border-radius: 0 4px 0 0; }
+  .target-scope3-near { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 0 0 0 4px; }
+  .target-scope3-long { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 0 0 4px 0; }
+  .target-timeline { font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: #4caf78; margin-bottom: 12px; }
+  .target-scope { font-size: 11px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+  .target-reduction { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(48px, 6vw, 80px); color: #4caf78; letter-spacing: -4px; line-height: 0.9; margin-bottom: 8px; }
+  .target-desc { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.55; margin-top: 16px; }
+  .netzero-commitments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .nz-commit { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 28px 28px; display: flex; gap: 14px; align-items: flex-start; transition: background 0.3s; }
+  .nz-commit:hover { background: rgba(42,107,60,0.12); }
+  .nz-commit:first-child { border-radius: 4px 0 0 4px; }
+  .nz-commit:last-child { border-radius: 0 4px 4px 0; }
+  .nz-dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf78; flex-shrink: 0; margin-top: 5px; }
+  .nz-commit-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .nz-commit-text strong { font-weight: 600; color: #ffffff; display: block; margin-bottom: 4px; }
+
+  /* RECOGNITIONS — light grey */
+  .recognitions { background: var(--grey-light); }
+  .rec-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 64px; }
+  .rec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-bottom: 2px; }
+  .rec-grid-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .rec-card {
+    background: #ffffff; padding: 44px 40px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  .rec-card:hover { border-color: var(--blue); box-shadow: 0 8px 40px rgba(26,79,191,0.08); transform: translateY(-3px); }
+  .rec-card:nth-child(1) { border-radius: 4px 0 0 0; }
+  .rec-card:nth-child(2) { border-radius: 0 4px 0 0; }
+  .rec-grid-bottom .rec-card:nth-child(1) { border-radius: 0 0 0 4px; }
+  .rec-grid-bottom .rec-card:nth-child(3) { border-radius: 0 0 4px 0; }
+  .rec-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--grey-light); border-radius: 3px; padding: 6px 12px; font-family: 'Funnel Sans', Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--blue); margin-bottom: 20px; }
+  .rec-card-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 20px; color: var(--black); letter-spacing: -0.5px; margin-bottom: 12px; }
+  .rec-highlight { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 700; font-size: 28px; color: var(--blue); letter-spacing: -1.5px; margin-bottom: 8px; line-height: 1; }
+  .rec-desc { font-size: 14px; font-weight: 300; color: var(--grey-text); line-height: 1.65; }
+
+  /* ISO STANDARDS — white */
+  .standards { background: #ffffff; }
+  .standards-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 64px; }
+  .standards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+  .std-card {
+    background: var(--grey-light); padding: 36px 28px;
+    transition: background 0.3s, transform 0.3s;
+    position: relative;
+  }
+  .std-card:hover { background: var(--black); transform: translateY(-4px); }
+  .std-card:hover .std-name { color: #ffffff; }
+  .std-card:hover .std-title { color: var(--orange); }
+  .std-card:hover .std-desc { color: rgba(255,255,255,0.55); }
+  .std-card:hover .std-icon { color: var(--orange); }
+  .std-card:first-child { border-radius: 4px 0 0 4px; }
+  .std-card:last-child { border-radius: 0 4px 4px 0; }
+  .std-icon { width: 32px; height: 32px; margin-bottom: 20px; display: block; color: var(--blue); transition: color 0.3s; }
+  .std-name { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 20px; color: var(--blue); letter-spacing: -0.5px; margin-bottom: 6px; transition: color 0.3s; }
+  .std-title { font-size: 12px; font-weight: 500; letter-spacing: 0.5px; color: var(--orange-dark); margin-bottom: 16px; transition: color 0.3s; }
+  .std-desc { font-size: 13px; font-weight: 300; color: var(--grey-text); line-height: 1.6; transition: color 0.3s; }
+
+  /* SDG SECTION — blue */
+  .sdg { background: var(--blue); position: relative; overflow: hidden; text-align: center; }
+  .sdg::before { content: ''; position: absolute; top: -300px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%); pointer-events: none; }
+  .sdg::after { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px); pointer-events: none; }
+  .sdg-inner { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+  .sdg-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 20px; }
+  .sdg-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: rgba(255,255,255,0.4); }
+  .sdg h2 { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 52px); color: #ffffff; letter-spacing: -2px; line-height: 1.0; margin-bottom: 20px; }
+  .sdg-body { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.72; margin-bottom: 56px; }
+  .sdg-goals { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .sdg-goal {
+    display: flex; align-items: center; gap: 10px; padding: 12px 20px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px; font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.85);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .sdg-goal:hover { background: rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.4); }
+  .sdg-num { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 14px; color: var(--orange); }
+  .sdg-commitments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; }
+  .sdg-commit { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); padding: 32px 28px; transition: background 0.3s; }
+  .sdg-commit:hover { background: rgba(255,255,255,0.12); }
+  .sdg-commit:first-child { border-radius: 4px 0 0 4px; }
+  .sdg-commit:last-child { border-radius: 0 4px 4px 0; }
+  .sdg-commit-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; color: #ffffff; margin-bottom: 8px; }
+  .sdg-commit-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* REPORT — orange */
+  .report { background: var(--orange); padding: 100px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; overflow: hidden; }
+  .report::before { content: ''; position: absolute; right: -100px; top: 50%; transform: translateY(-50%); width: 500px; height: 500px; border-radius: 50%; background: rgba(10,10,10,0.05); pointer-events: none; }
+  .report-text { position: relative; z-index: 2; }
+  .report-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(10,10,10,0.5); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .report-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: rgba(10,10,10,0.35); }
+  .report h2 { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); color: var(--black); letter-spacing: -2px; line-height: 1.05; margin-bottom: 16px; }
+  .report p { font-size: 17px; font-weight: 300; color: rgba(10,10,10,0.65); line-height: 1.65; }
+  .report-right { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; }
+  .report-detail { background: rgba(10,10,10,0.06); border: 1px solid rgba(10,10,10,0.1); border-radius: 4px; padding: 20px 24px; display: flex; align-items: center; gap: 16px; }
+  .report-detail-icon { width: 24px; height: 24px; flex-shrink: 0; color: rgba(10,10,10,0.5); }
+  .report-detail-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 600; font-size: 14px; color: var(--black); margin-bottom: 2px; }
+  .report-detail-desc { font-size: 13px; font-weight: 300; color: rgba(10,10,10,0.6); }
+  .report-actions { display: flex; gap: 12px; margin-top: 8px; }
+  .btn-primary { display: inline-block; background: var(--black); color: #ffffff; padding: 18px 36px; font-family: 'Funnel Sans', Arial, sans-serif; font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 4px; transition: background 0.2s, transform 0.2s; text-align: center; white-space: nowrap; }
+  .btn-primary:hover { background: #222; transform: translateY(-1px); }
+  .btn-ghost { display: inline-block; background: transparent; color: rgba(10,10,10,0.75); padding: 18px 36px; font-family: 'Funnel Sans', Arial, sans-serif; font-size: 15px; font-weight: 400; text-decoration: none; border-radius: 4px; border: 1.5px solid rgba(10,10,10,0.25); transition: border-color 0.2s, color 0.2s; text-align: center; white-space: nowrap; }
+  .btn-ghost:hover { border-color: rgba(10,10,10,0.6); color: var(--black); }
+
+  /* FOOTER */
+  footer { background: var(--black); padding: 48px 56px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-logo { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 18px; color: #ffffff; letter-spacing: -0.5px; }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.28); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.38); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">i<span>eng</span> Group</a>
+  <ul class="nav-links">
+    <li><a href="#">O&amp;M</a></li>
+    <li><a href="#">EPC</a></li>
+    <li><a href="#">People</a></li>
+    <li><a href="#" class="active">Sustainability</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-flag"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sustainability</div>
+    <h1>Connectivity that<br><em>leaves less behind.</em></h1>
+    <p class="hero-sub">ieng operates across some of the world's most vulnerable environments. That comes with a responsibility — to protect people, reduce our footprint, and build infrastructure that lasts beyond our contracts.</p>
+    <div class="hero-kpis">
+      <div class="kpi-tile"><div class="kpi-number">Top 4%</div><div class="kpi-label">EcoVadis Gold</div></div>
+      <div class="kpi-tile"><div class="kpi-number">CDP B</div><div class="kpi-label">Climate Score</div></div>
+      <div class="kpi-tile"><div class="kpi-number">2020</div><div class="kpi-label">UN Global Compact</div></div>
+      <div class="kpi-tile"><div class="kpi-number">2050</div><div class="kpi-label">Net Zero Target</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- IMPACT BY NUMBERS -->
+<section class="impact">
+  <div class="impact-header">
+    <div class="reveal">
+      <div class="section-eyebrow">Impact by Numbers</div>
+      <h2 class="section-title">ESG in action,<br>measured every year.</h2>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p class="impact-intro">Sustainability at ieng means putting ESG and the SDGs into action through strong management systems and responsible practices across our operations and value chain. These are not annual report numbers — they reflect real operational change.</p>
+    </div>
+  </div>
+
+  <div class="impact-pillars">
+    <div class="pillar pillar-env reveal">
+      <span class="pillar-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 24C8 24 10 14 20 10C26 8 28 6 28 6C28 6 28 8 26 14C22 24 12 28 4 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 24L14 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+      <div class="pillar-title">Environmental Stewardship</div>
+      <div class="pillar-stats">
+        <div class="p-stat">
+          <div class="p-stat-num">19%</div>
+          <div class="p-stat-label">Growth in renewable energy usage year-on-year</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">66%</div>
+          <div class="p-stat-label">Increase in hybrid energy sites deployed</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">420%</div>
+          <div class="p-stat-label">Increase in waste recycling across operations</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">87%</div>
+          <div class="p-stat-label">Of all waste diverted from landfill</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar pillar-people reveal reveal-delay-1">
+      <span class="pillar-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="12" cy="9" r="4" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M4 26C4 21.582 7.582 18 12 18C16.418 18 20 21.582 20 26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="22" cy="10" r="3" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M20 26C20 23.1 21.8 20.7 24 19.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+      <div class="pillar-title">People &amp; Safety</div>
+      <div class="pillar-stats">
+        <div class="p-stat">
+          <div class="p-stat-num">300%</div>
+          <div class="p-stat-label">Increase in female headcount across the Group</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">50%</div>
+          <div class="p-stat-label">Reduction in Lost Time Injuries (LTI)</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">85%</div>
+          <div class="p-stat-label">Increase in learning hours year-on-year</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">45%</div>
+          <div class="p-stat-label">Reduction in staff turnover rate</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar pillar-gov reveal reveal-delay-2">
+      <span class="pillar-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="6" width="16" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M13 6V5C13 4.448 13.448 4 14 4H18C18.552 4 19 4.448 19 5V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M12 13H20M12 17H18M12 21H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+      <div class="pillar-title">Governance &amp; Compliance</div>
+      <div class="pillar-stats">
+        <div class="p-stat">
+          <div class="p-stat-num">19%</div>
+          <div class="p-stat-label">Increase in Group audit coverage</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">12%</div>
+          <div class="p-stat-label">Reduction in major non-conformities</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">100%</div>
+          <div class="p-stat-label">Reduction in major injuries vs 2020 baseline</div>
+        </div>
+        <div class="p-stat">
+          <div class="p-stat-num">133%</div>
+          <div class="p-stat-label">Increase in emergency drills conducted</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENVIRONMENT -->
+<section class="environment">
+  <div class="env-inner">
+    <div class="reveal">
+      <div class="env-label">Environment</div>
+      <h2>Powering networks.<br>Reducing our footprint.</h2>
+      <p class="env-body">Our operations run across regions with unreliable grids, extreme climates, and high energy costs. That context drives our investment in hybrid power, renewables, and energy efficiency — not just as sustainability initiatives, but as better operations.</p>
+      <div class="env-metrics">
+        <div class="env-metric"><div class="env-metric-num">19%</div><div class="env-metric-label">YoY growth in renewable energy usage</div></div>
+        <div class="env-metric"><div class="env-metric-num">66%</div><div class="env-metric-label">Increase in hybrid energy site deployments</div></div>
+        <div class="env-metric"><div class="env-metric-num">87%</div><div class="env-metric-label">Of waste diverted from landfill</div></div>
+        <div class="env-metric"><div class="env-metric-num">420%</div><div class="env-metric-label">Increase in waste recycled across the Group</div></div>
+      </div>
+    </div>
+    <div class="env-right reveal reveal-delay-2">
+      <div class="env-feature">
+        <div class="env-feature-dot"></div>
+        <div>
+          <div class="env-feature-title">ESCO Energy Solutions</div>
+          <div class="env-feature-desc">Through our ESCO model, ieng manages over 3,000 energy sites — deploying solar, hybrid power, and battery storage systems that cut diesel dependency and improve site reliability.</div>
+        </div>
+      </div>
+      <div class="env-feature">
+        <div class="env-feature-dot"></div>
+        <div>
+          <div class="env-feature-title">Hybrid Power Rollouts</div>
+          <div class="env-feature-desc">Across Africa and Asia Pacific, we are replacing diesel-only sites with hybrid systems — reducing fuel consumption, cutting Scope 1 emissions, and lowering operator OPEX simultaneously.</div>
+        </div>
+      </div>
+      <div class="env-feature">
+        <div class="env-feature-dot"></div>
+        <div>
+          <div class="env-feature-title">Smart Energy Monitoring</div>
+          <div class="env-feature-desc">Our RMS platform monitors energy consumption, solar generation, and fuel usage in real time — providing the data backbone for our emissions reduction targets and efficiency reporting.</div>
+        </div>
+      </div>
+      <div class="env-feature">
+        <div class="env-feature-dot"></div>
+        <div>
+          <div class="env-feature-title">Waste &amp; Circular Economy</div>
+          <div class="env-feature-desc">We have achieved 87% landfill diversion and a 420% increase in recycling across our operational footprint, driven by in-country waste management protocols and supplier engagement.</div>
+        </div>
+      </div>
+      <div class="env-feature">
+        <div class="env-feature-dot"></div>
+        <div>
+          <div class="env-feature-title">ISO 14001 Certified</div>
+          <div class="env-feature-desc">Our environmental management system is certified across all Group operations — ensuring systematic reduction of environmental impact, resource conservation, and continual improvement.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NET ZERO TARGETS -->
+<section class="netzero">
+  <div class="netzero-inner">
+    <div class="netzero-header reveal">
+      <div class="netzero-eyebrow">Net Zero Commitment</div>
+      <h2>Science-based targets.<br>Validated by SBTi.</h2>
+      <p>Our net-zero pathway is not a pledge — it is a set of Science-Based Targets validated by the SBTi, with clear near-term and long-term milestones against a 2024 baseline.</p>
+    </div>
+
+    <div class="targets-grid reveal reveal-delay-1">
+      <div class="target-card target-near">
+        <div class="target-timeline">Near-Term Target — By 2034</div>
+        <div class="target-scope">Scope 1 + 2 Emissions</div>
+        <div class="target-reduction">58.8%</div>
+        <div class="target-desc">Absolute reduction in direct and energy-related emissions from a 2024 baseline — driven by renewable energy rollouts, hybrid power deployments, and operational efficiency improvements.</div>
+      </div>
+      <div class="target-card target-long">
+        <div class="target-timeline">Long-Term Target — By 2050</div>
+        <div class="target-scope">Scope 1 + 2 Emissions</div>
+        <div class="target-reduction">90%</div>
+        <div class="target-desc">Net-zero alignment across all direct and energy-related emissions. Residual emissions to be addressed through credible removal strategies in line with SBTi Corporate Net-Zero Standard.</div>
+      </div>
+      <div class="target-card target-scope3-near">
+        <div class="target-timeline">Near-Term Target — By 2034</div>
+        <div class="target-scope">Scope 3 Emissions</div>
+        <div class="target-reduction">35%</div>
+        <div class="target-desc">Absolute reduction in value chain emissions — through supply chain decarbonisation, sustainable procurement programs, and engagement with key suppliers and logistics partners.</div>
+      </div>
+      <div class="target-card target-scope3-long">
+        <div class="target-timeline">Long-Term Target — By 2050</div>
+        <div class="target-scope">Scope 3 Emissions</div>
+        <div class="target-reduction">90%</div>
+        <div class="target-desc">Full value chain net-zero commitment, requiring deep decarbonisation of our supply chain, services procurement, and client-related emissions across all 18 countries of operation.</div>
+      </div>
+    </div>
+
+    <div class="netzero-commitments reveal reveal-delay-2">
+      <div class="nz-commit">
+        <div class="nz-dot"></div>
+        <div class="nz-commit-text"><strong>Zero Waste to Landfill by 2034</strong>Building on 87% diversion already achieved today.</div>
+      </div>
+      <div class="nz-commit">
+        <div class="nz-dot"></div>
+        <div class="nz-commit-text"><strong>EcoVadis Platinum by 2028</strong>Advancing from our current Gold rating in the top 4% globally.</div>
+      </div>
+      <div class="nz-commit">
+        <div class="nz-dot"></div>
+        <div class="nz-commit-text"><strong>CDP Score of "A" by 2028</strong>Progressing from our current B score towards leadership-level climate disclosure.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS & RECOGNITIONS -->
+<section class="recognitions">
+  <div class="rec-header">
+    <div class="reveal">
+      <div class="section-eyebrow">Certifications &amp; Recognitions</div>
+      <h2 class="section-title">Verified by the organizations that set the standard.</h2>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p class="section-body">ieng's sustainability credentials are independently verified by the world's most credible ESG rating and disclosure bodies — not because we have to, but because external accountability drives better outcomes.</p>
+    </div>
+  </div>
+
+  <div class="rec-grid">
+    <div class="rec-card reveal">
+      <div class="rec-badge">EcoVadis Gold</div>
+      <div class="rec-card-title">Top 4% of Businesses Worldwide</div>
+      <div class="rec-highlight">Gold Rating</div>
+      <div class="rec-desc">ieng integrates ESG across all business functions with strong ambition and steady execution — from Group strategy to OpCo operations. Our Gold rating reflects year-on-year progress in environment, labour and human rights, ethics, and sustainable procurement. We score 25 points above the industry average.</div>
+    </div>
+    <div class="rec-card reveal reveal-delay-1">
+      <div class="rec-badge">CDP Climate Change</div>
+      <div class="rec-card-title">Management-Level Climate Performance</div>
+      <div class="rec-highlight">B Score</div>
+      <div class="rec-desc">ieng has voluntarily participated in CDP Climate Change disclosure since 2023. Our B score means we are not just disclosing climate data — we are demonstrating credible governance, risk management, defined actions, and measurable progress on climate. A strong signal to clients and investors that we manage climate risk in a structured way.</div>
+    </div>
+  </div>
+  <div class="rec-grid-bottom">
+    <div class="rec-card reveal">
+      <div class="rec-badge">UN Global Compact</div>
+      <div class="rec-card-title">Signatory Since 2020</div>
+      <div class="rec-desc">ieng Group is a UNGC signatory upholding the Ten Principles on human rights, labour, environment, and anti-corruption. Our annual Sustainability Report serves as our Communication on Progress, mapping key actions to the UNGC principles and SDGs.</div>
+    </div>
+    <div class="rec-card reveal reveal-delay-1">
+      <div class="rec-badge">SBTi Validated</div>
+      <div class="rec-card-title">Science-Based Targets</div>
+      <div class="rec-desc">Our near-term and long-term emission reduction targets have been validated by the Science Based Targets initiative — ensuring our net-zero pathway is aligned with the 1.5°C scenario and grounded in credible science.</div>
+    </div>
+    <div class="rec-card reveal reveal-delay-2">
+      <div class="rec-badge">GRI Standards</div>
+      <div class="rec-card-title">Sustainability Report 2024</div>
+      <div class="rec-desc">Our consolidated Sustainability Report covers more than 20 OpCos and is aligned with GRI Standards — including materiality assessment, progress across material topics, and our roadmap for the years ahead.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ISO STANDARDS -->
+<section class="standards">
+  <div class="standards-header">
+    <div class="reveal">
+      <div class="section-eyebrow">Management Systems</div>
+      <h2 class="section-title">Five ISO standards.<br>One operating culture.</h2>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p class="section-body">Our commitment to sustainability is embedded in how we run operations — not in a separate department. These five certifications reflect a risk-based, systematic approach to managing health, quality, continuity, environment, and security across the Group.</p>
+    </div>
+  </div>
+  <div class="standards-grid">
+    <div class="std-card reveal">
+      <span class="std-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M14 3L5 7V13C5 18.5 9 23.5 14 25C19 23.5 23 18.5 23 13V7L14 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M10 14L13 17L18 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <div class="std-name">ISO 45001</div>
+      <div class="std-title">Health &amp; Safety</div>
+      <div class="std-desc">We identify and mitigate workplace risks, promote a strong safety culture, and continuously improve health and safety performance across all operations.</div>
+    </div>
+    <div class="std-card reveal reveal-delay-1">
+      <span class="std-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M9 14L12.5 17.5L19 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <div class="std-name">ISO 9001</div>
+      <div class="std-title">Quality Management</div>
+      <div class="std-desc">We deliver consistent, high-quality services that meet client requirements through continual improvement and disciplined process management.</div>
+    </div>
+    <div class="std-card reveal reveal-delay-2">
+      <span class="std-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M5 14C5 9.029 9.029 5 14 5C17.2 5 20 6.6 21.7 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M23 14C23 18.971 18.971 23 14 23C10.8 23 8 21.4 6.3 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M22 6L22 10L18 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 22L6 18L10 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+      <div class="std-name">ISO 22301</div>
+      <div class="std-title">Business Continuity</div>
+      <div class="std-desc">We strengthen resilience by preparing for disruptions, maintaining critical operations, and minimising downtime for our clients and stakeholders.</div>
+    </div>
+    <div class="std-card reveal reveal-delay-3">
+      <span class="std-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M7 21C7 21 9 13 18 9C23 7 25 5 25 5C25 5 25 7 23 12C19.5 21 11 24 4 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 21L12 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg></span>
+      <div class="std-name">ISO 14001</div>
+      <div class="std-title">Environment</div>
+      <div class="std-desc">We manage environmental impacts systematically — reducing our footprint, conserving resources, and driving continual environmental improvement.</div>
+    </div>
+    <div class="std-card reveal reveal-delay-4">
+      <span class="std-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="13" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M10 13V9C10 6.791 11.791 5 14 5C16.209 5 18 6.791 18 9V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="14" cy="18" r="1.5" fill="currentColor"/>
+</svg></span>
+      <div class="std-name">ISO 27001</div>
+      <div class="std-title">Information Security</div>
+      <div class="std-desc">We protect information assets through robust security controls and risk management — ensuring confidentiality, integrity, and availability of data across our operations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SDG ALIGNMENT -->
+<section class="sdg">
+  <div class="sdg-inner">
+    <div class="reveal">
+      <div class="sdg-eyebrow">SDG Alignment</div>
+      <h2>Telecom infrastructure<br>as a development tool.</h2>
+      <p class="sdg-body">Connecting last-mile communities, deploying off-grid power, and building local capacity in 18 countries — ieng's work aligns directly with the UN Sustainable Development Goals. Not as a marketing statement, but as the nature of what we do.</p>
+    </div>
+    <div class="sdg-goals reveal reveal-delay-1">
+      <div class="sdg-goal"><span class="sdg-num">SDG 4</span>Quality Education</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 5</span>Gender Equality</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 7</span>Clean Energy</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 8</span>Decent Work</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 9</span>Infrastructure</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 10</span>Reduced Inequalities</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 12</span>Responsible Consumption</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 13</span>Climate Action</div>
+      <div class="sdg-goal"><span class="sdg-num">SDG 17</span>Partnerships</div>
+    </div>
+    <div class="sdg-commitments reveal reveal-delay-2">
+      <div class="sdg-commit">
+        <div class="sdg-commit-title">20% Female Managers by 2034</div>
+        <div class="sdg-commit-desc">A concrete, tracked commitment to gender equality in leadership across all 18 countries of operation. Current trajectory is on target.</div>
+      </div>
+      <div class="sdg-commit">
+        <div class="sdg-commit-title">Zero Work Fatalities by 2034</div>
+        <div class="sdg-commit-desc">Building on 100% reduction in major injuries vs 2020. Field safety is not a KPI — it is the foundation of how ieng operates.</div>
+      </div>
+      <div class="sdg-commit">
+        <div class="sdg-commit-title">Local Hiring in Every Market</div>
+        <div class="sdg-commit-desc">ieng builds local teams from day one. Employees from the communities we operate in, trained to manage complex infrastructure at world-class standards.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY REPORT -->
+<section class="report">
+  <div class="report-text reveal">
+    <div class="report-eyebrow">Sustainability Report 2024</div>
+    <h2>Full transparency.<br>Independently verified.</h2>
+    <p>Our consolidated Sustainability Report covers more than 20 OpCos and is aligned with GRI Standards. It includes our materiality assessment, progress across all material topics, and our plans for the years ahead.</p>
+    <div class="report-actions" style="margin-top:36px;">
+      <a href="#" class="btn-primary">Download Full Report</a>
+      <a href="#" class="btn-ghost">View Online</a>
+    </div>
+  </div>
+  <div class="report-right reveal reveal-delay-2">
+    <div class="report-detail">
+      <div class="report-detail-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M3 17L8 11L12 14L18 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3 3V19H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</svg></div>
+      <div>
+        <div class="report-detail-title">GRI Standards Aligned</div>
+        <div class="report-detail-desc">Materiality assessment and progress reporting mapped to Global Reporting Initiative standards</div>
+      </div>
+    </div>
+    <div class="report-detail">
+      <div class="report-detail-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M3 11H19M11 3C11 3 8 7 8 11C8 15 11 19 11 19M11 3C11 3 14 7 14 11C14 15 11 19 11 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</svg></div>
+      <div>
+        <div class="report-detail-title">20+ OpCos Covered</div>
+        <div class="report-detail-desc">Consolidated data across all active operations in Africa, the Middle East, and Asia Pacific</div>
+      </div>
+    </div>
+    <div class="report-detail">
+      <div class="report-detail-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M9 13L13 9M9.5 7.5L11 6C12.657 4.343 15.343 4.343 17 6C18.657 7.657 18.657 10.343 17 12L15.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12.5 14.5L11 16C9.343 17.657 6.657 17.657 5 16C3.343 14.343 3.343 11.657 5 10L6.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</svg></div>
+      <div>
+        <div class="report-detail-title">UNGC Communication on Progress</div>
+        <div class="report-detail-desc">Actions mapped to UN Global Compact principles and SDGs with stakeholder feedback integration</div>
+      </div>
+    </div>
+    <div class="report-detail">
+      <div class="report-detail-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="11" cy="11" r="4" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="11" cy="11" r="1.5" fill="currentColor"/>
+</svg></div>
+      <div>
+        <div class="report-detail-title">SBTi Target Progress Tracking</div>
+        <div class="report-detail-desc">Near-term and long-term Science-Based Target performance disclosed against 2024 baseline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">i<span>eng</span> Group</div>
+  <div class="footer-links">
+    <a href="#">O&amp;M</a><a href="#">EPC</a><a href="#">People</a>
+    <a href="#">Sustainability</a><a href="#">About</a><a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 ieng Group. All rights reserved.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

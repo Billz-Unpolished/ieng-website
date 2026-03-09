@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O&M — ieng Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1A4FBF;
+    --blue-dark: #0f3080;
+    --orange: #F5A623;
+    --orange-dark: #d4891a;
+    --black: #0A0A0A;
+    --white: #ffffff;
+    --grey-light: #F5F5F2;
+    --grey-text: #4a4a42;
+    --border: #E2E2DA;
+    --easing: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Funnel Sans', Arial, sans-serif; background: #ffffff; color: var(--black); overflow-x: hidden; font-weight: 300; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
+    background: rgba(10,10,10,0.93); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 20px; color: #ffffff; letter-spacing: -0.3px; text-decoration: none; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-family: 'Funnel Sans', Arial, sans-serif; font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; text-transform: uppercase; }
+  .nav-links a:hover { color: #ffffff; }
+  .nav-links a.active { color: var(--orange); }
+  .nav-cta { background: var(--orange) !important; color: var(--black) !important; padding: 10px 20px; font-size: 13px !important; font-weight: 500 !important; border-radius: 3px; }
+  .nav-cta:hover { background: var(--orange-dark) !important; }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; flex-direction: column; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1562408590-e32931084e23?w=1920&q=85&fit=crop') center 40% / cover no-repeat;
+    transform: scale(1.04); transition: transform 8s ease; z-index: 0;
+  }
+  .hero:hover .hero-img { transform: scale(1.0); }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(to top, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.65) 35%, rgba(10,10,10,0.2) 70%, transparent 100%),
+      linear-gradient(to right, rgba(10,10,10,0.65) 0%, rgba(10,10,10,0.1) 55%, transparent 100%);
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,79,191,0.2) 0%, transparent 55%);
+  }
+  .hero-flag { position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--orange); z-index: 2; }
+  .hero-content { position: relative; z-index: 3; padding: 200px 56px 0; max-width: 900px; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px;
+    font-size: 12px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange);
+    animation: fadeUp 0.8s var(--easing) 0.2s both;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--orange); }
+  .hero h1 {
+    font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.95; color: #ffffff; letter-spacing: -3px; margin-bottom: 28px;
+    animation: fadeUp 0.8s var(--easing) 0.35s both;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.68); line-height: 1.65;
+    max-width: 560px; margin-bottom: 52px; animation: fadeUp 0.8s var(--easing) 0.5s both;
+  }
+  .hero-kpis { display: flex; gap: 2px; animation: fadeUp 0.8s var(--easing) 0.65s both; }
+  .kpi-tile {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px); padding: 20px 32px; flex: 1; max-width: 220px;
+  }
+  .kpi-tile:first-child { border-radius: 4px 0 0 4px; }
+  .kpi-tile:last-child { border-radius: 0 4px 4px 0; }
+  .kpi-number { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 32px; color: var(--orange); letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+  .kpi-label { font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.42); letter-spacing: 0.5px; text-transform: uppercase; }
+  .scroll-hint {
+    position: absolute; bottom: 32px; right: 56px;
+    display: flex; align-items: center; gap: 10px; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.28); writing-mode: vertical-rl;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(245,166,35,0.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* SHARED */
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s var(--easing), transform 0.8s var(--easing); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; } .reveal-delay-4 { transition-delay: 0.4s; }
+
+  section { padding: 120px 56px; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; font-size: 11px;
+    font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 20px;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--orange); }
+  .section-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 56px); line-height: 1.0; letter-spacing: -2px; color: var(--black); margin-bottom: 20px; }
+  .section-title.white { color: #ffffff; }
+  .section-body { font-size: 17px; font-weight: 300; line-height: 1.72; color: var(--grey-text); max-width: 540px; }
+  .section-body.white { color: rgba(255,255,255,0.65); }
+
+  /* SCOPE SECTION — white bg */
+  .scope { background: #ffffff; }
+  .scope-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 80px; }
+  .scope-intro-text {}
+  .scope-intro-quote {
+    background: var(--grey-light); border-left: 3px solid var(--orange);
+    padding: 36px 40px; border-radius: 0 4px 4px 0; margin-top: 60px;
+  }
+  .scope-intro-quote p {
+    font-family: 'Funnel Sans', Arial, sans-serif; font-size: 16px; font-weight: 600; line-height: 1.55;
+    color: var(--black); letter-spacing: -0.3px;
+  }
+  .scope-intro-quote cite { display: block; margin-top: 16px; font-size: 12px; font-weight: 400; color: var(--grey-text); font-style: normal; letter-spacing: 0.5px; text-transform: uppercase; }
+  .scope-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .scope-card {
+    background: var(--grey-light); padding: 40px 36px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .scope-card:hover { background: #ebebea; }
+  .scope-card:first-child { border-radius: 4px 0 0 0; }
+  .scope-card:nth-child(3) { border-radius: 0 4px 0 0; }
+  .scope-card:nth-child(4) { border-radius: 0 0 0 4px; }
+  .scope-card:last-child { border-radius: 0 0 4px 0; }
+  .scope-num {
+    font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 48px;
+    color: rgba(26,79,191,0.12); letter-spacing: -3px; line-height: 1;
+    margin-bottom: 16px; display: block;
+  }
+  .scope-card-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 700; font-size: 17px; color: var(--black); margin-bottom: 12px; letter-spacing: -0.3px; }
+  .scope-card-body { font-size: 14px; font-weight: 300; color: var(--grey-text); line-height: 1.65; }
+  .scope-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .tag { font-size: 10px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; background: rgba(26,79,191,0.08); color: var(--blue); padding: 4px 10px; border-radius: 2px; }
+
+  /* GNOC — black bg */
+  .gnoc { background: var(--black); position: relative; overflow: hidden; }
+  .gnoc::before {
+    content: ''; position: absolute; top: -200px; left: -200px; width: 700px; height: 700px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(26,79,191,0.2) 0%, transparent 70%); pointer-events: none;
+  }
+  .gnoc::after {
+    content: ''; position: absolute; bottom: -150px; right: -100px; width: 500px; height: 500px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%); pointer-events: none;
+  }
+  .gnoc-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+  .gnoc-label { font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .gnoc-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--orange); }
+  .gnoc h2 { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 52px); color: #ffffff; letter-spacing: -2px; line-height: 1.0; margin-bottom: 20px; }
+  .gnoc-body { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.62); line-height: 1.72; margin-bottom: 40px; }
+  .gnoc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .gnoc-stat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 28px 24px; }
+  .gnoc-stat:first-child { border-radius: 4px 0 0 0; } .gnoc-stat:nth-child(2) { border-radius: 0 4px 0 0; }
+  .gnoc-stat:nth-child(3) { border-radius: 0 0 0 4px; } .gnoc-stat:last-child { border-radius: 0 0 4px 0; }
+  .gnoc-stat:hover { background: rgba(245,166,35,0.06); border-color: rgba(245,166,35,0.2); transition: all 0.3s; }
+  .gnoc-stat-num { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 36px; color: var(--orange); letter-spacing: -2px; line-height: 1; margin-bottom: 6px; }
+  .gnoc-stat-label { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .gnoc-right { display: flex; flex-direction: column; gap: 2px; }
+  .gnoc-feature {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 28px; display: flex; align-items: flex-start; gap: 16px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .gnoc-feature:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); }
+  .gnoc-feature:first-child { border-radius: 4px 4px 0 0; }
+  .gnoc-feature:last-child { border-radius: 0 0 4px 4px; }
+  .gnoc-feature-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; margin-top: 6px; }
+  .gnoc-feature-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 600; font-size: 14px; color: #ffffff; margin-bottom: 4px; }
+  .gnoc-feature-desc { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.48); line-height: 1.55; }
+
+  /* DIGITAL TOOLS — light grey bg */
+  .tools { background: var(--grey-light); }
+  .tools-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-bottom: 64px; }
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .tool-card {
+    background: #ffffff; padding: 36px 32px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .tool-card:hover { border-color: var(--blue); box-shadow: 0 8px 40px rgba(26,79,191,0.1); transform: translateY(-4px); }
+  .tool-card:first-child { border-radius: 4px 0 0 0; }
+  .tool-card:nth-child(4) { border-radius: 0 4px 0 0; }
+  .tool-card:nth-child(5) { border-radius: 0 0 0 4px; }
+  .tool-card:last-child { border-radius: 0 0 4px 0; }
+  .tool-year { font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+  .tool-name { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 22px; color: var(--black); letter-spacing: -0.5px; margin-bottom: 10px; }
+  .tool-desc { font-size: 14px; font-weight: 300; color: var(--grey-text); line-height: 1.6; margin-bottom: 20px; }
+  .tool-modules { display: flex; flex-direction: column; gap: 6px; }
+  .tool-module { font-size: 12px; font-weight: 400; color: var(--grey-text); display: flex; align-items: center; gap: 8px; }
+  .tool-module::before { content: ''; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+  .tools-maturity { margin-top: 48px; background: #ffffff; border: 1px solid var(--border); border-radius: 4px; padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  .maturity-label { font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--grey-text); margin-bottom: 12px; }
+  .maturity-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 700; font-size: 20px; color: var(--black); letter-spacing: -0.5px; }
+  .maturity-levels { display: flex; align-items: center; gap: 0; flex: 1; max-width: 600px; }
+  .m-level { flex: 1; text-align: center; padding: 16px 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; border-radius: 0; position: relative; }
+  .m-level.past { background: rgba(26,79,191,0.12); color: var(--blue); }
+  .m-level.current { background: var(--blue); color: #ffffff; font-weight: 600; }
+  .m-level.future { background: rgba(245,166,35,0.12); color: var(--orange-dark); }
+  .m-level:first-child { border-radius: 4px 0 0 4px; }
+  .m-level:last-child { border-radius: 0 4px 4px 0; }
+  .m-level-year { display: block; font-size: 9px; opacity: 0.6; margin-top: 4px; }
+
+  /* AI — blue bg */
+  .ai { background: var(--blue); position: relative; overflow: hidden; }
+  .ai::before {
+    content: ''; position: absolute; top: -300px; right: -300px; width: 800px; height: 800px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%); pointer-events: none;
+  }
+  .ai::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+    pointer-events: none;
+  }
+  .ai-inner { position: relative; z-index: 2; }
+  .ai-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 64px; }
+  .ai h2 { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 52px); color: #ffffff; letter-spacing: -2px; line-height: 1.0; margin-bottom: 20px; }
+  .ai-body { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.62); line-height: 1.72; }
+  .ai-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 20px; }
+  .ai-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: rgba(255,255,255,0.4); }
+  .ai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .ai-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    padding: 36px 32px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .ai-card:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
+  .ai-card:first-child { border-radius: 4px 0 0 0; } .ai-card:nth-child(3) { border-radius: 0 4px 0 0; }
+  .ai-card:nth-child(4) { border-radius: 0 0 0 4px; } .ai-card:last-child { border-radius: 0 0 4px 0; }
+  .ai-card-phase { font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+  .ai-card-title { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 700; font-size: 16px; color: #ffffff; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .ai-card-desc { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.6; margin-bottom: 16px; }
+  .ai-card-benefit { font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.07); border-radius: 3px; padding: 8px 12px; border-left: 2px solid var(--orange); }
+  .ai-outcomes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 48px; }
+  .ai-outcome { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 28px 24px; text-align: center; border-radius: 4px; }
+  .ai-outcome-num { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 36px; color: var(--orange); letter-spacing: -2px; line-height: 1; margin-bottom: 8px; }
+  .ai-outcome-label { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* COMMITMENT — white bg */
+  .commitment { background: #ffffff; }
+  .commitment-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+  .commitment-left {}
+  .commitment-metrics { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
+  .c-metric { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 24px; background: var(--grey-light); padding: 24px 28px; border-left: 3px solid transparent; transition: border-color 0.2s, background 0.2s; }
+  .c-metric:hover { border-left-color: var(--orange); background: #ebebea; }
+  .c-metric:first-child { border-radius: 4px 4px 0 0; }
+  .c-metric:last-child { border-radius: 0 0 4px 4px; }
+  .c-metric-num { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 32px; color: var(--blue); letter-spacing: -1.5px; line-height: 1; }
+  .c-metric-label { font-size: 14px; font-weight: 300; color: var(--grey-text); line-height: 1.55; }
+  .c-metric-label strong { font-weight: 600; color: var(--black); }
+  .commitment-right {}
+  .commitment-right .section-title { color: var(--black); }
+  .commitment-right .section-body { margin-bottom: 40px; }
+  .client-logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .client-logo {
+    background: var(--grey-light); border: 1px solid var(--border);
+    padding: 12px 20px; border-radius: 3px;
+    font-family: 'Funnel Sans', Arial, sans-serif; font-size: 12px; font-weight: 700;
+    color: var(--grey-text); letter-spacing: 0.5px; text-transform: uppercase;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .client-logo:hover { background: var(--black); color: #ffffff; border-color: var(--black); }
+
+  /* CTA — orange bg */
+  .cta-band { background: var(--orange); padding: 100px 56px; display: flex; align-items: center; justify-content: space-between; gap: 60px; position: relative; overflow: hidden; }
+  .cta-band::before { content: ''; position: absolute; right: -100px; top: 50%; transform: translateY(-50%); width: 500px; height: 500px; border-radius: 50%; background: rgba(10,10,10,0.05); pointer-events: none; }
+  .cta-text { position: relative; z-index: 2; }
+  .cta-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(10,10,10,0.5); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .cta-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: rgba(10,10,10,0.35); }
+  .cta-band h2 { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); color: var(--black); letter-spacing: -2px; line-height: 1.05; margin-bottom: 16px; }
+  .cta-band p { font-size: 17px; font-weight: 300; color: rgba(10,10,10,0.65); max-width: 480px; line-height: 1.6; }
+  .cta-actions { display: flex; gap: 12px; flex-direction: column; flex-shrink: 0; position: relative; z-index: 2; }
+  .btn-primary { display: inline-block; background: var(--black); color: #ffffff; padding: 18px 36px; font-family: 'Funnel Sans', Arial, sans-serif; font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 4px; transition: background 0.2s, transform 0.2s; text-align: center; white-space: nowrap; }
+  .btn-primary:hover { background: #222; transform: translateY(-1px); }
+  .btn-ghost { display: inline-block; background: transparent; color: rgba(10,10,10,0.75); padding: 18px 36px; font-family: 'Funnel Sans', Arial, sans-serif; font-size: 15px; font-weight: 400; text-decoration: none; border-radius: 4px; border: 1.5px solid rgba(10,10,10,0.25); transition: border-color 0.2s, color 0.2s; text-align: center; white-space: nowrap; }
+  .btn-ghost:hover { border-color: rgba(10,10,10,0.6); color: var(--black); }
+
+  /* FOOTER */
+  footer { background: var(--black); padding: 48px 56px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-logo { font-family: 'Funnel Sans', Arial, sans-serif; font-weight: 800; font-size: 18px; color: #ffffff; letter-spacing: -0.5px; }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.28); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.38); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">i<span>eng</span> Group</a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">O&amp;M</a></li>
+    <li><a href="#">EPC</a></li>
+    <li><a href="#">People</a></li>
+    <li><a href="#">Sustainability</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-flag"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Operation &amp; Maintenance</div>
+    <h1>33,700 sites.<br><em>One standard.</em></h1>
+    <p class="hero-sub">ieng manages some of the most complex telecom environments in the world. From the GNOC in Islamabad to field teams across 18 countries — we deliver uptime, every hour of every day.</p>
+    <div class="hero-kpis">
+      <div class="kpi-tile"><div class="kpi-number">33,700</div><div class="kpi-label">Sites Under O&amp;M</div></div>
+      <div class="kpi-tile"><div class="kpi-number">99.95%</div><div class="kpi-label">Network Uptime</div></div>
+      <div class="kpi-tile"><div class="kpi-number">18</div><div class="kpi-label">Countries</div></div>
+      <div class="kpi-tile"><div class="kpi-number">24/7</div><div class="kpi-label">GNOC Coverage</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- SCOPE -->
+<section class="scope">
+  <div class="scope-intro">
+    <div class="scope-intro-text reveal">
+      <div class="section-eyebrow">What We Do</div>
+      <h2 class="section-title">End-to-end O&amp;M,<br>delivered in-house.</h2>
+      <p class="section-body">We don't sub it out. Our teams own the full scope — active networks, passive infrastructure, fuel, security, and NOC operations — under a single management framework with direct accountability to our clients.</p>
+    </div>
+    <div class="scope-intro-quote reveal reveal-delay-2">
+      <p>"ieng delivers a single-vendor O&M solution combining L1 active and passive maintenance, site security and fuel management with L2 expertise across Core, RAN, TXN and IP domains — giving MNOs a single point of operational accountability."</p>
+      <cite>ieng O&amp;M Division</cite>
+    </div>
+  </div>
+
+  <div class="scope-grid">
+    <div class="scope-card reveal">
+      <span class="scope-num">01</span>
+      <div class="scope-card-title">Active Maintenance</div>
+      <div class="scope-card-body">Preventive, corrective, and predictive maintenance of radio and transmission systems, core network, IP infrastructure, fiber backbone, and network optimization.</div>
+      <div class="scope-card-tags">
+        <span class="tag">2G/3G/4G/5G</span>
+        <span class="tag">Transmission</span>
+        <span class="tag">Core &amp; IP</span>
+        <span class="tag">Fiber</span>
+      </div>
+    </div>
+    <div class="scope-card reveal reveal-delay-1">
+      <span class="scope-num">02</span>
+      <div class="scope-card-title">Passive Maintenance</div>
+      <div class="scope-card-body">Comprehensive site infrastructure management covering tower structures, shelters, cooling systems, earthing, alarms, and hybrid and renewable energy systems.</div>
+      <div class="scope-card-tags">
+        <span class="tag">Towers</span>
+        <span class="tag">Cooling</span>
+        <span class="tag">Power Systems</span>
+        <span class="tag">Renewables</span>
+      </div>
+    </div>
+    <div class="scope-card reveal reveal-delay-2">
+      <span class="scope-num">03</span>
+      <div class="scope-card-title">Fuel &amp; Energy Management</div>
+      <div class="scope-card-body">End-to-end fuel supply chain management with real-time level monitoring, theft prevention, generator and solar performance tracking, and power efficiency analysis.</div>
+      <div class="scope-card-tags">
+        <span class="tag">Fuel Supply</span>
+        <span class="tag">DG Monitoring</span>
+        <span class="tag">Solar</span>
+      </div>
+    </div>
+    <div class="scope-card reveal">
+      <span class="scope-num">04</span>
+      <div class="scope-card-title">Site Security Management</div>
+      <div class="scope-card-body">AI-enabled surveillance and remote monitoring to eliminate dependency on physical guards, prevent theft, and enable centralized visual verification through our AI Security Platform.</div>
+      <div class="scope-card-tags">
+        <span class="tag">AI Cameras</span>
+        <span class="tag">Theft Detection</span>
+        <span class="tag">Remote Control</span>
+      </div>
+    </div>
+    <div class="scope-card reveal reveal-delay-1">
+      <span class="scope-num">05</span>
+      <div class="scope-card-title">NOC — Front Office (L1)</div>
+      <div class="scope-card-body">Real-time monitoring, alarm management, and trouble ticket creation. 24/7 proactive supervision across all managed networks with direct client SLA visibility.</div>
+      <div class="scope-card-tags">
+        <span class="tag">Alarm Mgmt</span>
+        <span class="tag">Ticketing</span>
+        <span class="tag">SLA Tracking</span>
+      </div>
+    </div>
+    <div class="scope-card reveal reveal-delay-2">
+      <span class="scope-num">06</span>
+      <div class="scope-card-title">NOC — Back Office (L2)</div>
+      <div class="scope-card-body">Technical analysis, problem resolution, and escalation management. Network planning and optimization, performance benchmarking, and cross-country operational correlation.</div>
+      <div class="scope-card-tags">
+        <span class="tag">RAN</span>
+        <span class="tag">TXN</span>
+        <span class="tag">Core &amp; IP</span>
+        <span class="tag">Planning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GNOC -->
+<section class="gnoc">
+  <div class="gnoc-inner">
+    <div class="gnoc-left reveal">
+      <div class="gnoc-label">GNOC — Islamabad</div>
+      <h2>The command center for 18 countries.</h2>
+      <p class="gnoc-body">Our Global Network Operations Center in Islamabad is the centralized hub that ties every operation together. It monitors, governs, and quality-assures everything — in real time, across all client contracts.</p>
+      <div class="gnoc-stats">
+        <div class="gnoc-stat"><div class="gnoc-stat-num">22</div><div class="gnoc-stat-label">OpCos served from Islamabad</div></div>
+        <div class="gnoc-stat"><div class="gnoc-stat-num">24/7</div><div class="gnoc-stat-label">Proactive network supervision</div></div>
+        <div class="gnoc-stat"><div class="gnoc-stat-num">L1–L2</div><div class="gnoc-stat-label">Full NOC layers in-house</div></div>
+        <div class="gnoc-stat"><div class="gnoc-stat-num">KPI+</div><div class="gnoc-stat-label">End-to-end SLA adherence tracking</div></div>
+      </div>
+    </div>
+    <div class="gnoc-right reveal reveal-delay-2">
+      <div class="gnoc-feature">
+        <div class="gnoc-feature-dot"></div>
+        <div>
+          <div class="gnoc-feature-title">Real-Time SLA Governance</div>
+          <div class="gnoc-feature-desc">Continuous KPI tracking with cross-OpCo data correlation and predictive trend analysis to stay ahead of SLA breaches.</div>
+        </div>
+      </div>
+      <div class="gnoc-feature">
+        <div class="gnoc-feature-dot"></div>
+        <div>
+          <div class="gnoc-feature-title">Preventive Maintenance Quality Audit</div>
+          <div class="gnoc-feature-desc">Centralized quality assurance of all PM activities before and after field execution, reducing recurrence rates.</div>
+        </div>
+      </div>
+      <div class="gnoc-feature">
+        <div class="gnoc-feature-dot"></div>
+        <div>
+          <div class="gnoc-feature-title">Real-Time Inventory Control</div>
+          <div class="gnoc-feature-desc">Live visibility on spare parts and critical components across all country operations through iTSM integration.</div>
+        </div>
+      </div>
+      <div class="gnoc-feature">
+        <div class="gnoc-feature-dot"></div>
+        <div>
+          <div class="gnoc-feature-title">Tooling Implementation &amp; Training</div>
+          <div class="gnoc-feature-desc">GNOC drives rollout of digital platforms — iTSM, RMS, iEngine — and trains in-country teams to operational standards.</div>
+        </div>
+      </div>
+      <div class="gnoc-feature">
+        <div class="gnoc-feature-dot"></div>
+        <div>
+          <div class="gnoc-feature-title">Rapid Field-Level Support</div>
+          <div class="gnoc-feature-desc">When country teams need technical backup, GNOC provides rapid escalation support and remote fault resolution.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL TOOLS -->
+<section class="tools">
+  <div class="tools-header">
+    <div class="reveal">
+      <div class="section-eyebrow">Digital Platforms</div>
+      <h2 class="section-title">Tools built for the field, not the boardroom.</h2>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p class="section-body">ieng has developed its own suite of digital tools in-house — not off-the-shelf platforms. Each one was built to solve a specific operational challenge at scale, across multiple countries simultaneously.</p>
+    </div>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card reveal">
+      <div class="tool-year">Since 2017</div>
+      <div class="tool-name">iTSM</div>
+      <div class="tool-desc">Service management platform running across 16+ operations. The operational backbone of ieng — from ticketing to SLA reporting.</div>
+      <div class="tool-modules">
+        <div class="tool-module">Incident &amp; Work Order Management</div>
+        <div class="tool-module">Preventive &amp; Corrective Maintenance</div>
+        <div class="tool-module">Fuel &amp; Inventory Management</div>
+        <div class="tool-module">SLA Configuration &amp; Reporting</div>
+        <div class="tool-module">Site Security &amp; Access Management</div>
+      </div>
+    </div>
+    <div class="tool-card reveal reveal-delay-1">
+      <div class="tool-year">Since 2018</div>
+      <div class="tool-name">iEngine</div>
+      <div class="tool-desc">Automated end-to-end solution for incident management and performance analytics. Auto-ticket creation with 99.5% accuracy.</div>
+      <div class="tool-modules">
+        <div class="tool-module">Auto Trouble Ticket Creation</div>
+        <div class="tool-module">SMS/Email/Alert Dispatch</div>
+        <div class="tool-module">2G/3G/4G KPI Performance</div>
+        <div class="tool-module">Vendor L3 Contract Tracking</div>
+      </div>
+    </div>
+    <div class="tool-card reveal reveal-delay-2">
+      <div class="tool-year">Since 2019</div>
+      <div class="tool-name">RMS</div>
+      <div class="tool-desc">Remote monitoring system for ESCO and energy management. 24/7 live site visibility on power, fuel, solar, and environmental sensors.</div>
+      <div class="tool-modules">
+        <div class="tool-module">Grid, DG &amp; Solar Monitoring</div>
+        <div class="tool-module">Fuel Level &amp; Consumption</div>
+        <div class="tool-module">Temperature, Smoke, Fire Alarms</div>
+        <div class="tool-module">Mobile App Alerts</div>
+      </div>
+    </div>
+    <div class="tool-card reveal reveal-delay-3">
+      <div class="tool-year">Since 2024</div>
+      <div class="tool-name">AI Security</div>
+      <div class="tool-desc">AI-powered camera surveillance platform replacing physical guards. Intelligent monitoring with real-time intrusion detection and smart search.</div>
+      <div class="tool-modules">
+        <div class="tool-module">Multi-Camera Live Streaming</div>
+        <div class="tool-module">AI Intrusion &amp; Theft Detection</div>
+        <div class="tool-module">Geo-Fencing &amp; Access Control</div>
+        <div class="tool-module">AI Smart Search (natural language)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tools-maturity reveal">
+    <div>
+      <div class="maturity-label">Autonomy Target</div>
+      <div class="maturity-title">TM Forum Level 4 by 2029</div>
+    </div>
+    <div class="maturity-levels">
+      <div class="m-level past">Level 1<span class="m-level-year">Manual</span></div>
+      <div class="m-level past">Level 2<span class="m-level-year">Assisted</span></div>
+      <div class="m-level current">Level 3<span class="m-level-year">Current</span></div>
+      <div class="m-level future">Level 4<span class="m-level-year">Target 2029</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ROADMAP -->
+<section class="ai">
+  <div class="ai-inner">
+    <div class="ai-header">
+      <div class="reveal">
+        <div class="ai-eyebrow">AI &amp; Automation Roadmap</div>
+        <h2>Every fault predicted<br>before it happens.</h2>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="ai-body">ieng is embedding AI into every operational layer — from power management to alarm correlation to field dispatch. The goal: fully autonomous operations where every site is remotely visible and every decision is data-driven.</p>
+      </div>
+    </div>
+
+    <div class="ai-grid">
+      <div class="ai-card reveal">
+        <div class="ai-card-phase">Phase 1 — H1 2026</div>
+        <div class="ai-card-title">Predictive Power Management</div>
+        <div class="ai-card-desc">AI models forecast battery, generator, and solar performance. Preemptive maintenance tickets trigger before failures occur.</div>
+        <div class="ai-card-benefit">20–25% reduction in maintenance cost</div>
+      </div>
+      <div class="ai-card reveal reveal-delay-1">
+        <div class="ai-card-phase">Phase 1 — H1 2026</div>
+        <div class="ai-card-title">Fuel Theft Detection</div>
+        <div class="ai-card-desc">AI detects abnormal consumption patterns, sudden drops, and runtime-to-fuel mismatches. Sends instant alerts to NOC and security teams.</div>
+        <div class="ai-card-benefit">15–20% reduction in fuel losses</div>
+      </div>
+      <div class="ai-card reveal reveal-delay-2">
+        <div class="ai-card-phase">Phase 1 — H1 2026</div>
+        <div class="ai-card-title">Solar Yield Optimization</div>
+        <div class="ai-card-desc">Machine learning analyzes irradiance, battery health, and load profiles to optimize charge/discharge schedules and recommend optimal power source switching.</div>
+        <div class="ai-card-benefit">10–15% improvement in solar utilization</div>
+      </div>
+      <div class="ai-card reveal">
+        <div class="ai-card-phase">Phase 1 — H2 2026</div>
+        <div class="ai-card-title">Automated Field Operations</div>
+        <div class="ai-card-desc">Auto-ticket generation, smart dispatch routing, and automated ticket closure reduce manual interventions and eliminate human error.</div>
+        <div class="ai-card-benefit">25–30% faster MTTR</div>
+      </div>
+      <div class="ai-card reveal reveal-delay-1">
+        <div class="ai-card-phase">Phase 2 — H2 2026</div>
+        <div class="ai-card-title">Alarm Noise Reduction</div>
+        <div class="ai-card-desc">AI deduplication and noise filtering eliminate false alarms, predict event severity, and let NOC teams focus only on genuine faults.</div>
+        <div class="ai-card-benefit">Up to 50% reduction in alarm noise</div>
+      </div>
+      <div class="ai-card reveal reveal-delay-2">
+        <div class="ai-card-phase">Phase 3 — H2 2027</div>
+        <div class="ai-card-title">Predictive Spare Parts</div>
+        <div class="ai-card-desc">AI forecasts consumption of batteries, filters, injectors, and controllers. Procurement alerts trigger based on fault rate and stock levels.</div>
+        <div class="ai-card-benefit">Zero downtime from component unavailability</div>
+      </div>
+    </div>
+
+    <div class="ai-outcomes reveal">
+      <div class="ai-outcome">
+        <div class="ai-outcome-num">10%</div>
+        <div class="ai-outcome-label">OPEX reduction via digital efficiency</div>
+      </div>
+      <div class="ai-outcome">
+        <div class="ai-outcome-num">99.95%</div>
+        <div class="ai-outcome-label">Network uptime target across portfolios</div>
+      </div>
+      <div class="ai-outcome">
+        <div class="ai-outcome-num">50%</div>
+        <div class="ai-outcome-label">Reduction in NOC alarm noise</div>
+      </div>
+      <div class="ai-outcome">
+        <div class="ai-outcome-num">L4</div>
+        <div class="ai-outcome-label">TM Forum autonomous operations by 2029</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITMENT -->
+<section class="commitment">
+  <div class="commitment-inner">
+    <div class="commitment-left reveal">
+      <div class="section-eyebrow">Our Commitment</div>
+      <h2 class="section-title">Numbers we<br>stand behind.</h2>
+      <div class="commitment-metrics">
+        <div class="c-metric">
+          <div class="c-metric-num">99.95%</div>
+          <div class="c-metric-label"><strong>Network uptime</strong> across all managed portfolios</div>
+        </div>
+        <div class="c-metric">
+          <div class="c-metric-num">33,700</div>
+          <div class="c-metric-label"><strong>Sites under active O&amp;M</strong> management</div>
+        </div>
+        <div class="c-metric">
+          <div class="c-metric-num">13+</div>
+          <div class="c-metric-label"><strong>Years of O&amp;M delivery</strong> in emerging markets since 2012</div>
+        </div>
+        <div class="c-metric">
+          <div class="c-metric-num">10%</div>
+          <div class="c-metric-label"><strong>OPEX reduction</strong> delivered via digital efficiency and automation</div>
+        </div>
+      </div>
+    </div>
+    <div class="commitment-right reveal reveal-delay-2">
+      <div class="section-eyebrow">Our Clients</div>
+      <h2 class="section-title">Trusted by the operators who move Africa forward.</h2>
+      <p class="section-body">ieng manages networks for some of the most demanding operators across Africa, the Middle East, and Asia Pacific — long-term contracts with high renewal rates and full scope penetration.</p>
+      <div class="client-logos">
+        <div class="client-logo">MTN</div>
+        <div class="client-logo">Airtel</div>
+        <div class="client-logo">Orange</div>
+        <div class="client-logo">IHS Towers</div>
+        <div class="client-logo">ATC</div>
+        <div class="client-logo">Helios Towers</div>
+        <div class="client-logo">ZONG</div>
+        <div class="client-logo">Djezzy</div>
+        <div class="client-logo">Roshan</div>
+        <div class="client-logo">American Tower</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="cta-text">
+    <div class="cta-eyebrow">Work With ieng</div>
+    <h2>Ready to discuss<br>your O&amp;M challenge?</h2>
+    <p>Whether you are managing 100 sites or 10,000, we build O&M solutions that fit your operational reality — not the other way around.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="#" class="btn-primary">Contact Our O&amp;M Team</a>
+    <a href="#" class="btn-ghost">Download O&amp;M Profile</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">i<span>eng</span> Group</div>
+  <div class="footer-links">
+    <a href="#">O&amp;M</a><a href="#">EPC</a><a href="#">People</a>
+    <a href="#">Sustainability</a><a href="#">About</a><a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 ieng Group. All rights reserved.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
